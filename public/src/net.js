@@ -68,9 +68,8 @@ export class MultiplayerClient {
     }
 
     // Automatically connects to the same IP/host serving the game (works on Wi-Fi / Hotspot!)
-    const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const host = location.hostname || 'localhost';
-    const url = `${protocol}//${host}:8080`;
+    const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    const url = isLocal ? 'ws://localhost:8080' : 'wss://bikeworld-36nm.onrender.com';
 
     const name = this.nameEl.value.trim() || 'Rider';
     const room = (this.roomEl.value.trim() || 'RIDE1').toUpperCase();
